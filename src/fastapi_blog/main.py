@@ -1,6 +1,18 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 app = FastAPI()
+
+app.mount(
+    "/static",
+    StaticFiles(directory=Path(__file__).parent / "static"),
+    name="static",
+)
+
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 posts: list[dict] = [
     {
@@ -27,12 +39,14 @@ posts: list[dict] = [
 ]
 
 
-@app.get("/", include_in_schema=False) #NOT APPEAR IN DOCS
-def home():
-    return {"message": "Hello World"}
+@app.get("/", include_in_schema=False)  # NOT APPEAR IN DOCS
+@app.get("/posts", include_in_schema=False, name="posts")  # NOT APPEAR IN DOCS
+def home(request: Request):
+    return templates.TemplateResponse(
+        request, "home.html.j2", {"posts": posts, "title": "Home"}
+    )
 
 
 @app.get("/api/posts")
 def get_posts():
     return posts
-
