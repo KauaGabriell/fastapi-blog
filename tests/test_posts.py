@@ -8,10 +8,9 @@ from sqlalchemy.pool import StaticPool
 
 os.environ["SQLALCHEMY_DATABASE_URL"] = "sqlite://"
 
-from fastapi_blog.database import Base, get_db  # noqa: E402
-from fastapi_blog.main import app  # noqa: E402
-from fastapi_blog.models import Post  # noqa: E402
-
+from fastapi_blog.database import Base, get_db
+from fastapi_blog.main import app
+from fastapi_blog.models import Post
 
 engine = create_engine(
     "sqlite://",
